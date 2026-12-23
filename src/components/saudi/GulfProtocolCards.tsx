@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Icon } from "@/components/shared/Icon";
-export function GulfEtiquette({ items }: { items: { icon: string; title: string; text: string }[] }) {
+export function GulfProtocolCards({ items }: { items: { icon: string; title: string; text: string }[] }) {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
       <div className="relative aspect-[4/3] overflow-hidden rounded-panel lg:aspect-[4/5]"><Image src="/images/saudi/culture.jpg" alt="" fill sizes="(min-width: 1024px) 40vw, 92vw" className="object-cover" /></div>

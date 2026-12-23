@@ -7,9 +7,9 @@ import type { Property } from "@/data/saudi-and-realestate";
 import { useI18n } from "@/i18n/client";
 import { num, sar } from "@/lib/format";
 import { useAlAqar } from "./AlAqarProvider";
-import type { SearchLabels } from "./PropertySearchEngine";
+import type { SearchLabels } from "./AlAqarSearch";
 
-export function ComparisonDrawer({ labels }: { labels: SearchLabels }) {
+export function PropertyCompareDrawer({ labels }: { labels: SearchLabels }) {
   const { t, locale } = useI18n();
   const { compare, toggle, clear } = useAlAqar();
   const [open, setOpen] = useState(false);
@@ -23,7 +23,7 @@ export function ComparisonDrawer({ labels }: { labels: SearchLabels }) {
   ];
   return (
     <>
-      <m.div initial={{ y: 80 }} animate={{ y: 0 }} transition={{ type: "spring", stiffness: 380, damping: 36 }} className="on-dark sticky bottom-4 z-20 mt-8 flex flex-wrap items-center justify-between gap-3 rounded-panel bg-kgm-obsidian p-4 pe-20 text-white sm:pe-4 md:px-6">
+      <m.div initial={{ y: 80 }} animate={{ y: 0 }} transition={{ type: "spring", stiffness: 260, damping: 28 }} className="on-dark sticky bottom-4 z-20 mt-8 flex flex-wrap items-center justify-between gap-3 rounded-panel bg-kgm-obsidian p-4 pe-20 text-white sm:pe-4 md:px-6">
         <p role="status" className="num font-medium">{t("{n} of 3 selected to compare", { n: compare.length })}</p>
         <div className="flex gap-2"><button type="button" onClick={clear} className="btn btn-ghost btn-sm">{t("Clear")}</button><button type="button" onClick={() => setOpen(true)} disabled={compare.length < 2} className="btn btn-gold btn-sm">{t("Compare Now")}</button></div>
       </m.div>

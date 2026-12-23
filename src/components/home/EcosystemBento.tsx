@@ -3,7 +3,7 @@ import { SectionHead } from "@/components/shared/Section";
 import { ECOSYSTEM } from "@/data/company";
 import type { i18nFor } from "@/i18n/server";
 
-export function EcosystemGrid({ i18n: { t, tr } }: { i18n: ReturnType<typeof i18nFor> }) {
+export function EcosystemBento({ i18n: { t, tr } }: { i18n: ReturnType<typeof i18nFor> }) {
   return (
     <section className="wrap section">
       <SectionHead title={t("Our Partners in Excellence")} intro={t("Collaborating with industry leaders to deliver specialized end-to-end solutions.")} />

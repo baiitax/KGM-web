@@ -25,6 +25,7 @@ export function CorporateDossier({ i18n: { t, tr } }: { i18n: ReturnType<typeof 
         </tbody></table>
       </section>
       <section><h2>{t("Leadership")}</h2><p><strong>{t(CEO.name)}</strong>, {t(CEO.title)}. {t(CEO.background)}</p>
+        <p><em>{t(CEO.quote)}</em></p>
         <p><strong>{t(CTO.name)}</strong>, {t(CTO.title)}.</p>
         <p>{tr(ADVISORS).map((a) => `${a.name} (${a.role})`).join(" · ")}</p></section>
       <section><h2>{t("Core service verticals")}</h2><ul>{tr(VERTICALS).map((v) => <li key={v.id}><strong>{v.title}</strong>: {v.capabilities.join(", ")}</li>)}</ul></section>

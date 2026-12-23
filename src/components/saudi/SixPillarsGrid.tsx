@@ -4,7 +4,7 @@ import { useState } from "react";
 import { LuCheck, LuPlus } from "react-icons/lu";
 import { Icon } from "@/components/shared/Icon";
 
-export function SixPillarsAccordion({ pillars }: { pillars: { icon: string; image: string; title: string; text: string; items: string[] }[] }) {
+export function SixPillarsGrid({ pillars }: { pillars: { icon: string; image: string; title: string; text: string; items: string[] }[] }) {
   const [on, setOn] = useState(0);
   return (
     <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">

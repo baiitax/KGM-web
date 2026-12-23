@@ -1,13 +1,16 @@
 import Image from "next/image";
-import { DualMarketGateway } from "@/components/home/DualMarketGateway";
-import { EcosystemGrid } from "@/components/home/EcosystemGrid";
+import { CorridorMapSection } from "@/components/cultural/CorridorMapSection";
+import { DualCorridorGateway } from "@/components/home/DualCorridorGateway";
+import { EcosystemBento } from "@/components/home/EcosystemBento";
 import { HeroPowerhouse } from "@/components/home/HeroPowerhouse";
-import { TestimonialCarousel } from "@/components/home/TestimonialCarousel";
-import { TrustComplianceRibbon } from "@/components/home/TrustComplianceRibbon";
-import { DeliveryProcessTimeline } from "@/components/services/DeliveryProcessTimeline";
-import { VerticalDetailTabs } from "@/components/services/VerticalDetailTabs";
-import { KpiStrip } from "@/components/shared/AnimatedKpiCounter";
-import { CtaBand, FaqAccordion, SectionHead } from "@/components/shared/Section";
+import { TestimonialCarousel } from "@/components/shared/TestimonialCarousel";
+import { ClientTrustRibbon } from "@/components/home/ClientTrustRibbon";
+import { ProcessStepper } from "@/components/services/ProcessStepper";
+import { VerticalShowcase } from "@/components/services/VerticalShowcase";
+import { KpiStrip } from "@/components/shared/AnimatedMetric";
+import { FaqAccordion } from "@/components/shared/FaqAccordion";
+import { PartnerButton } from "@/components/shared/PartnerButton";
+import { CtaBand, SectionHead } from "@/components/shared/Section";
 import { CEO, COMPANY, COMPANY_METRICS as M } from "@/data/company";
 import { FAQ_CORPORATE, MILESTONES, PROJECTS, TESTIMONIALS } from "@/data/projects-and-news";
 import { PROCESS, VERTICALS } from "@/data/services-and-isic";
@@ -24,30 +27,31 @@ export default async function Home({ params }: PageProps) {
   return (
     <>
       <HeroPowerhouse t={t} />
-      <TrustComplianceRibbon t={t} />
-      <DualMarketGateway i18n={i18n} />
+      <ClientTrustRibbon t={t} />
+      <DualCorridorGateway i18n={i18n} />
       <section className="border-y border-line bg-white">
         <div className="wrap section">
           <SectionHead title={t("Our Core Service Pillars")} intro={t("Bridging the gap between high-level national policy and grassroots execution through integrated digital solutions.")} />
-          <VerticalDetailTabs verticals={tr(VERTICALS)} />
+          <VerticalShowcase verticals={tr(VERTICALS)} />
           <h3 className="mb-9 mt-20 text-2xl">{t("A Proven Delivery Process")}</h3>
-          <DeliveryProcessTimeline steps={tr(PROCESS)} />
+          <ProcessStepper steps={tr(PROCESS)} />
         </div>
       </section>
-      <section className="on-dark bg-kgm-obsidian text-white">
+      <CorridorMapSection i18n={i18n} />
+      <section className="border-b border-line">
         <div className="wrap section grid items-center gap-12 lg:grid-cols-[22rem_1fr] lg:gap-20">
           <div className="relative aspect-[4/5] max-w-sm overflow-hidden rounded-panel"><Image src={CEO.image} alt={`${t(CEO.name)}, ${t(CEO.title)}`} fill sizes="(min-width: 1024px) 22rem, 90vw" className="object-cover object-top" /></div>
           <figure>
-            <h2 className="text-lg text-kgm-gold">{t(CEO.messageTitle)}</h2>
+            <h2 className="text-lg text-kgm-emerald">{t(CEO.messageTitle)}</h2>
             <blockquote className="mt-5 font-display text-2xl font-medium leading-snug md:text-[2rem] md:leading-snug">{t(CEO.quote)}</blockquote>
-            <figcaption className="mt-9"><span className="block font-editorial text-3xl italic rtl:not-italic">{t(CEO.name)}</span><span className="mt-1 block text-slate-300">{t(CEO.title)}</span></figcaption>
-            <p className="mt-5 max-w-2xl text-slate-300">{t(CEO.background)}</p>
-            <LocaleLink href="/about#leadership" className="btn btn-ghost mt-8">{t("Meet the leadership")}</LocaleLink>
+            <figcaption className="mt-9"><span className="block font-editorial text-3xl italic rtl:not-italic">{t(CEO.name)}</span><span className="mt-1 block text-muted">{t(CEO.title)}</span></figcaption>
+            <p className="mt-5 max-w-2xl text-muted">{t(CEO.background)}</p>
+            <LocaleLink href="/about#leadership" className="btn btn-line mt-8">{t("Meet the leadership")}</LocaleLink>
           </figure>
         </div>
       </section>
-      <EcosystemGrid i18n={i18n} />
-      <section className="border-y border-line bg-white">
+      <EcosystemBento i18n={i18n} />
+      <section id="milestones" className="border-y border-line bg-white">
         <div className="wrap section">
           <SectionHead title={t("Major Project Milestones")} action={<LocaleLink href="/projects" className="btn btn-line">{t("View Full Project History")}</LocaleLink>} />
           <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -73,7 +77,7 @@ export default async function Home({ params }: PageProps) {
         <FaqAccordion items={tr(FAQ_CORPORATE)} />
       </section>
       <CtaBand title={t("Tell us what you need delivered")} text={t("Share the scope and we will come back within 24 hours with next steps.")}>
-        <LocaleLink href="/contact" className="btn btn-gold">{t("Partner With Us")}</LocaleLink>
+        <PartnerButton>{t("Partner With Us")}</PartnerButton>
         <a href={wa(t("Hello KGM, I would like to discuss a partnership."))} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">{t("WhatsApp Us")}</a>
       </CtaBand>
     </>

@@ -7,7 +7,7 @@ import { Tabs } from "@/components/shared/Tabs";
 import type { Vertical } from "@/data/services-and-isic";
 import { LocaleLink, useI18n } from "@/i18n/client";
 
-export function VerticalDetailTabs({ verticals }: { verticals: Vertical[] }) {
+export function VerticalShowcase({ verticals }: { verticals: Vertical[] }) {
   const { t } = useI18n();
   const [id, setId] = useState(verticals[0].id);
   const v = verticals.find((x) => x.id === id)!;

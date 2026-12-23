@@ -1,5 +1,5 @@
 /** Numbered because order matters: each stage depends on the one before. */
-export function DeliveryProcessTimeline({ steps, dark, cols = 4 }: { steps: { title: string; text: string }[]; dark?: boolean; cols?: 3 | 4 }) {
+export function ProcessStepper({ steps, dark, cols = 4 }: { steps: { title: string; text: string }[]; dark?: boolean; cols?: 3 | 4 }) {
   return (
     <ol className={`grid gap-x-8 gap-y-10 sm:grid-cols-2 ${cols === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
       {steps.map((s, i) => (

@@ -25,6 +25,7 @@ export function PropertyCard({ p, cityName, status, onOpen }: { p: Property; cit
     <article className="panel flex flex-col overflow-hidden">
       <div className="relative aspect-[3/2]"><Image src={`/images/realestate/${p.image}.jpg`} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw" className="object-cover" />
         <div className="absolute start-3 top-3 flex gap-2">{p.featured && <span className="tag bg-kgm-gold text-kgm-obsidian">{t("Featured")}</span>}<span className="tag bg-white/95">{status}</span></div>
+        <span className="tag absolute bottom-3 start-3 bg-kgm-obsidian/90 text-white">{t("Indicative")}</span>
       </div>
       <div className="flex flex-1 flex-col p-5 md:p-6">
         <p className="text-sm text-muted">{cityName} · {p.district}</p>

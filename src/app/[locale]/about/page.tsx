@@ -1,11 +1,12 @@
 import Image from "next/image";
+import { CorridorMapSection } from "@/components/cultural/CorridorMapSection";
 import { CorporateDossier } from "@/components/shared/CorporateDossier";
-import { KpiStrip } from "@/components/shared/AnimatedKpiCounter";
+import { KpiStrip } from "@/components/shared/AnimatedMetric";
 import { Icon } from "@/components/shared/Icon";
 import { PrintButton } from "@/components/shared/PrintButton";
 import { CtaBand, PageHero, SectionHead } from "@/components/shared/Section";
 import { AdvisorGrid } from "@/components/real-estate/AdvisorGrid";
-import { EcosystemGrid } from "@/components/home/EcosystemGrid";
+import { EcosystemBento } from "@/components/home/EcosystemBento";
 import { CEO, COMPANY_METRICS as M, CTO, HERITAGE, IDENTITY, MISSION, VISION, WHY_KGM } from "@/data/company";
 import { LocaleLink } from "@/i18n/client";
 import { getI18n, type PageProps } from "@/i18n/server";
@@ -20,7 +21,7 @@ export default async function About({ params }: PageProps) {
   return (
     <>
       <PageHero title={t("About KGM")} intro={t("Bridging the gap between national policy and effective grassroots execution.")} image="/images/services/management.jpg">
-        <PrintButton label={t("Print Executive Dossier")} className="btn btn-gold" />
+        <PrintButton label={t("Export Executive Company Profile")} className="btn btn-gold" />
         <LocaleLink href="/compliance" className="btn btn-ghost">{t("Verify our registrations")}</LocaleLink>
       </PageHero>
       <section className="wrap section">
@@ -34,6 +35,7 @@ export default async function About({ params }: PageProps) {
           <div className="rounded-panel bg-kgm-obsidian p-8 text-white md:p-10"><h2 className="text-2xl">{t("Our Mission")}</h2><p className="mt-4 text-lg text-slate-200">{t(MISSION)}</p></div>
         </div>
       </section>
+      <CorridorMapSection i18n={i18n} />
       <section id="leadership" className="border-y border-line bg-white">
         <div className="wrap section">
           <SectionHead title={t("Our Leadership")} intro={t("Guided by seasoned experts in telecommunications, finance, and digital transformation.")} />
@@ -69,8 +71,8 @@ export default async function About({ params }: PageProps) {
           <ul className="grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">{tr(WHY_KGM).map((w) => <li key={w.title}><Icon name={w.icon} className="size-7 text-kgm-emerald" /><h3 className="mt-4 text-xl">{w.title}</h3><p className="mt-2 text-muted">{w.text}</p></li>)}</ul>
         </div>
       </section>
-      <EcosystemGrid i18n={i18n} />
-      <CtaBand title={t("Take the full picture with you")} text={t("Print a summary of our credentials, leadership, figures and project history.")}><PrintButton label={t("Print Executive Dossier")} className="btn btn-gold" /></CtaBand>
+      <EcosystemBento i18n={i18n} />
+      <CtaBand title={t("Take the full picture with you")} text={t("Print a summary of our credentials, leadership, figures and project history.")}><PrintButton label={t("Export Executive Company Profile")} className="btn btn-gold" /></CtaBand>
       <CorporateDossier i18n={i18n} />
     </>
   );

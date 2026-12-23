@@ -27,7 +27,7 @@ export function Tabs({ items, value, onChange, label, idBase, tone = "light", wr
             <button key={it.id} type="button" role="tab" id={`${idBase}-tab-${it.id}`} aria-selected={on} aria-controls={`${idBase}-panel`} tabIndex={on ? 0 : -1} onClick={() => onChange(it.id)}
               className={`relative shrink-0 px-4 py-3.5 text-[0.9375rem] font-semibold ${wrap ? "text-start" : "whitespace-nowrap"} transition-colors -outline-offset-2 ${on ? (dark ? "text-white" : "text-kgm-emerald") : dark ? "text-slate-300 hover:text-white" : "text-muted hover:text-ink"}`}>
               {it.label}{it.count !== undefined && <span className="num ms-1.5 font-normal opacity-85">{it.count}</span>}
-              {on && <m.span layoutId={`tab-${uid}`} transition={{ type: "spring", stiffness: 480, damping: 40 }} className={`absolute inset-x-0 bottom-0 h-0.5 ${dark ? "bg-kgm-gold" : "bg-kgm-emerald"}`} />}
+              {on && <m.span layoutId={`tab-${uid}`} transition={{ type: "spring", stiffness: 260, damping: 28 }} className={`absolute inset-x-0 bottom-0 h-0.5 ${dark ? "bg-kgm-gold" : "bg-kgm-emerald"}`} />}
             </button>
           );
         })}

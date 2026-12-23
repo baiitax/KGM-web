@@ -1,4 +1,5 @@
 import { AdvisorGrid } from "@/components/real-estate/AdvisorGrid";
+import { PartnerButton } from "@/components/shared/PartnerButton";
 import { CtaBand } from "@/components/shared/Section";
 import { LocaleLink } from "@/i18n/client";
 import { getI18n, type PageProps } from "@/i18n/server";
@@ -11,7 +12,7 @@ export default async function Advisors({ params }: PageProps) {
   return (
     <>
       <div className="wrap py-14 md:py-20"><h1 className="h-page font-editorial font-medium">{t("Meet Your KGM Advisors")}</h1><p className="mb-12 mt-4 max-w-2xl text-lg text-muted">{t(INTRO)}</p><AdvisorGrid i18n={i18n} /></div>
-      <CtaBand title={t("Not sure who to speak to?")} text={t("Send your brief to the desk and we will match you with the right advisor.")}><LocaleLink href="/contact?type=property" className="btn btn-gold">{t("Talk to an Advisor")}</LocaleLink></CtaBand>
+      <CtaBand title={t("Not sure who to speak to?")} text={t("Send your brief to the desk and we will match you with the right advisor.")}><PartnerButton path="property">{t("Talk to an Advisor")}</PartnerButton></CtaBand>
     </>
   );
 }

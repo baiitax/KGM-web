@@ -9,7 +9,7 @@ import type { Property } from "@/data/saudi-and-realestate";
 import { useI18n } from "@/i18n/client";
 import { sar, wa } from "@/lib/format";
 import { NO_FILTERS, useAlAqar, type Filters } from "./AlAqarProvider";
-import { ComparisonDrawer } from "./ComparisonDrawer";
+import { PropertyCompareDrawer } from "./PropertyCompareDrawer";
 import { PropertyCard, PropertyFacts } from "./PropertyCard";
 
 type Opt = { id: string; label: string };
@@ -31,7 +31,7 @@ function matches(p: Property, f: Filters, cities: SearchLabels["cities"]) {
   return f.life.every((l) => LIFE[l](p));
 }
 
-export function PropertySearchEngine({ properties, labels }: { properties: Property[]; labels: SearchLabels }) {
+export function AlAqarSearch({ properties, labels }: { properties: Property[]; labels: SearchLabels }) {
   const { t, locale } = useI18n();
   const { filters: f, setFilters, analyse, compare } = useAlAqar();
   const [detail, setDetail] = useState<Property | null>(null);
@@ -62,7 +62,7 @@ export function PropertySearchEngine({ properties, labels }: { properties: Prope
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{shown.map((p) => <PropertyCard key={p.id} p={p} cityName={labels.cityNames[p.city]} status={labels.status[p.status]} onOpen={() => setDetail(p)} />)}</div>
         {shown.length < found.length && <div className="mt-8 text-center"><button type="button" onClick={() => setAll(true)} className="btn btn-line">{t("Show all {n} properties", { n: found.length })}</button></div>}
       </div>
-      {compare.length > 0 && <ComparisonDrawer labels={labels} />}
+      {compare.length > 0 && <PropertyCompareDrawer labels={labels} />}
       <Modal open={!!detail} onClose={() => setDetail(null)} title={detail?.title ?? ""} side="end" width="42rem"
         footer={detail && (
           <div className="flex flex-wrap gap-3">

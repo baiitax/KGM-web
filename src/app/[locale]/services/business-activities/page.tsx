@@ -1,4 +1,4 @@
-import { IsicExplorer } from "@/components/services/IsicExplorer";
+import { IsicRegistryExplorer } from "@/components/services/IsicRegistryExplorer";
 import { ISIC_SECTORS, ISIC_TOTAL, RECORD_PAGES } from "@/data/services-and-isic";
 import { LocaleLink } from "@/i18n/client";
 import { getI18n, type PageProps } from "@/i18n/server";
@@ -10,11 +10,10 @@ export const generateMetadata = pageMeta("/services/business-activities", "Regis
 export default async function Activities({ params }: PageProps) {
   const { t, tr } = await getI18n(params);
   return (
-    <div className="wrap py-12 md:py-16">
+    <IsicRegistryExplorer sectors={tr(ISIC_SECTORS)} pages={RECORD_PAGES} total={ISIC_TOTAL}>
       <LocaleLink href="/services" className="link text-sm">{t("Services")}</LocaleLink>
       <h1 className="h-page mt-3">{t("Registered Business Activities")}</h1>
       <p className="mb-10 mt-4 max-w-2xl text-lg text-muted">{t(INTRO)}</p>
-      <IsicExplorer sectors={tr(ISIC_SECTORS)} pages={RECORD_PAGES} total={ISIC_TOTAL} />
-    </div>
+    </IsicRegistryExplorer>
   );
 }

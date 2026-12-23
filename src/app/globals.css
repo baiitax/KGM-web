@@ -1,14 +1,32 @@
 @import "tailwindcss";
 
 @theme {
+  /* Emerald: shared by both corridors */
+  --color-kgm-emerald-950: #032219;
+  --color-kgm-emerald-900: #064e3b;
+  --color-kgm-emerald-800: #065f46;
+  --color-kgm-emerald-700: #047857;
+  --color-kgm-emerald-50: #ecfdf5;
+  /* Nigeria and ECOWAS */
+  --color-ng-obsidian: #09111e;
+  --color-ng-slate-card: #101c30;
+  --color-ng-surface: #f8fafc;
+  --color-ng-brass: #c59b48;
+  /* Saudi Arabia */
+  --color-sa-onyx: #0d131f;
+  --color-sa-limestone: #faf7f2;
+  --color-sa-sand-tint: #f2ece1;
+  --color-sa-dallah-gold: #c5a059;
+  --color-sa-gold-muted: #9a7b3e;
+  /* Semantic roles. [data-corridor="saudi"] re-points them below. */
   --color-kgm-emerald: #064e3b;
   --color-kgm-emerald-hover: #047857;
   --color-kgm-emerald-tint: #ecfdf5;
-  --color-kgm-obsidian: #0a1120;
-  --color-kgm-obsidian-raised: #111c33;
-  --color-kgm-gold: #c5a059;
+  --color-kgm-obsidian: #09111e;
+  --color-kgm-obsidian-raised: #101c30;
+  --color-kgm-gold: #c59b48;
   --color-kgm-gold-muted: #9a7b3e;
-  --color-kgm-gold-ink: #7a5f2b;
+  --color-kgm-gold-ink: #735823;
   --color-kgm-gold-tint: #fbf7ef;
   --color-canvas: #f8fafc;
   --color-line: #e2e8f0;
@@ -18,12 +36,22 @@
   --font-display: var(--font-jakarta), system-ui, sans-serif;
   --font-editorial: var(--font-fraunces), Georgia, serif;
   --font-arabic: var(--font-plex-arabic), "Noto Sans Arabic", sans-serif;
+  --font-calligraphy: var(--font-amiri), "Traditional Arabic", serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --radius-panel: 0.5rem;
   --radius-control: 0.375rem;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
+  /* Corridor surfaces: cool alabaster for Nigeria, Riyadh limestone for Saudi Arabia. */
+  [data-corridor] { background: var(--color-canvas); color: var(--color-ink); }
+  [data-corridor="nigeria"] {
+    --color-canvas: #f8fafc; --color-line: #e2e8f0; --color-kgm-obsidian: #09111e; --color-kgm-obsidian-raised: #101c30; --color-kgm-gold: #c59b48; --color-kgm-gold-tint: #fbf7ef;
+  }
+  [data-corridor="saudi"] {
+    --color-canvas: #faf7f2; --color-line: #e6dccb; --color-kgm-obsidian: #0d131f; --color-kgm-obsidian-raised: #172032; --color-kgm-gold: #c5a059; --color-kgm-gold-tint: #f2ece1;
+  }
   :root { --flow: 1; }
   [dir="rtl"] { --flow: -1; }
   /* Arabic uses one family for every role. */
@@ -31,7 +59,7 @@
   html { scroll-behavior: smooth; scroll-padding-top: 7rem; -webkit-text-size-adjust: 100%; }
   html:has(dialog[open]) { overflow: hidden; }
   body { background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); font-size: 1rem; line-height: 1.65; }
-  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 650; line-height: 1.18; letter-spacing: -0.012em; word-spacing: 0.06em; text-wrap: balance; }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height: 1.18; letter-spacing: -0.012em; word-spacing: 0.06em; text-wrap: balance; }
   h3, h4, .font-display { letter-spacing: -0.004em; word-spacing: 0.1em; }
   html[lang="ar"] :is(h1, h2, h3, h4, .font-display) { letter-spacing: 0; word-spacing: 0; line-height: 1.4; }
   .grid > * { min-width: 0; }
@@ -73,15 +101,6 @@
 @utility num { font-variant-numeric: tabular-nums; }
 @utility flip { [dir="rtl"] & { transform: scaleX(-1); } }
 
-/* Corporate grid and eight-point Saudi geometry */
-@utility grid-lines {
-  background-image: linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
-  background-size: 4.5rem 4.5rem;
-}
-@utility girih {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' fill='none' stroke='%23C5A059' stroke-opacity='.17'%3E%3Cpath d='M48 14l10 10h14v14l10 10-10 10v14H58L48 82 38 72H24V58L14 48l10-10V24h14zM48 0v14M48 82v14M0 48h14M82 48h14M24 24L0 0M72 24L96 0M24 72L0 96M72 72l24 24'/%3E%3C/svg%3E");
-}
-
 /* Client marquee: pauses on hover, focus or its button; becomes a scroll strip under reduced motion. */
 @utility marquee {
   display: flex; width: max-content; animation: marquee 60s linear infinite;
@@ -97,7 +116,7 @@ dialog.modal { margin: auto; width: min(calc(100vw - 2rem), var(--w, 44rem)); ma
 dialog.drawer { margin: 0; margin-inline-start: auto; width: min(100vw, var(--w, 36rem)); height: 100dvh; max-height: none; max-width: none; transform: translateX(calc(2.5rem * var(--flow))); }
 dialog.modal[open], dialog.drawer[open] { opacity: 1; transform: none; display: flex; flex-direction: column; }
 @starting-style { dialog.modal[open] { opacity: 0; transform: translateY(12px); } dialog.drawer[open] { opacity: 0; transform: translateX(calc(2.5rem * var(--flow))); } }
-dialog::backdrop { background: rgb(10 17 32 / 0.62); }
+dialog::backdrop { background: rgb(9 17 30 / 0.62); }
 
 details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
@@ -108,8 +127,8 @@ input[type="range"] { accent-color: var(--color-kgm-emerald); width: 100%; heigh
 .print-only { display: none; }
 @media print {
   @page { size: A4; margin: 14mm; }
-  html, body { background: #fff; font-size: 10pt; }
-  body > header, body > footer, body > a, main:has(> .print-only) > :not(.print-only), .no-print, dialog { display: none !important; }
+  html, body, [data-corridor] { background: #fff; font-size: 10pt; }
+  [data-corridor] > :is(header, footer, aside, a), main:has(> .print-only) > :not(.print-only), .no-print, dialog { display: none !important; }
   .print-only { display: block !important; }
   .print-only section { margin-block-start: 5mm; }
   .print-only :is(tr, li, p, dl > div) { break-inside: avoid; }

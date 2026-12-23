@@ -199,3 +199,17 @@ export const FAQ_REALESTATE = [
   { q: "Do you provide financing guidance?", a: "We provide general financing information and connect you with qualified financial institutions. We do not provide financial advice." },
   { q: "How do I book a viewing?", a: "Send an enquiry from any property card or message the Saudi desk on WhatsApp. An advisor will confirm availability and a time." },
 ];
+
+/** Saudi Entry Checklist. After editing, rebuild the PDFs: see README, "Saudi Entry Checklist". */
+export const SAUDI_CHECKLIST = {
+  title: "Saudi Entry Checklist",
+  intro: "What a foreign investor normally prepares before opening a company in Saudi Arabia. Requirements vary by activity and nationality, so confirm your list with the Makkah desk before you pay for anything.",
+  groups: [
+    { title: "Before you apply", items: ["Define your business activity and match it to an ISIC code", "Confirm the activity is open to foreign ownership", "Choose the entity: limited liability company, branch or regional headquarters", "Agree shareholders, share split and who will act as general manager"] },
+    { title: "Documents to gather", items: ["Parent company commercial registration, legalised for use in Saudi Arabia", "Most recent audited financial statements of the parent company", "Passport copies for shareholders and the general manager", "Board resolution approving the Saudi entity and naming a representative", "Certified Arabic translations of every foreign document"] },
+    { title: "Registration", items: ["MISA investment registration", "Trade name and articles of association", "Commercial registration (CR) with the Ministry of Commerce", "National Address", "Chamber of Commerce membership"] },
+    { title: "Tax, labour and banking", items: ["ZATCA registration for tax, zakat and VAT where it applies", "GOSI, Qiwa and Moqeem accounts", "Corporate bank account", "Payroll and Saudization plan"] },
+    { title: "People and premises", items: ["General manager work visa and Iqama", "Office lease and municipal licence for the premises", "Family visas and dependants, if relocating"] },
+    { title: "Working the Saudi way", items: ["Plan meetings Sunday to Thursday, around prayer times", "Allow for shorter working hours in Ramadan", "Accept the gahwa: conversation comes before business", "Only Muslims may enter Makkah, so arrange virtual sessions for other guests"] },
+  ],
+};

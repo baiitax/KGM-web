@@ -41,7 +41,7 @@ export function CommandPalette() {
   }, [index, q]);
 
   const close = () => { setOpen(false); setQ(""); setSel(0); };
-  const go = (e: SearchEntry) => { close(); router.push(`/${locale}${e.h === "/" ? "" : e.h}`); };
+  const go = (e: SearchEntry) => { close(); router.push(`/${locale}${e.h.replace(/^\/(?=#|$)/, "")}`); };
   const onKey = (e: KeyboardEvent) => {
     if (e.key === "Enter" && results[sel]) { e.preventDefault(); go(results[sel]); }
     const d = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;

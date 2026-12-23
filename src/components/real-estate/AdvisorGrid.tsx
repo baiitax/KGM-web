@@ -8,7 +8,7 @@ export function AdvisorGrid({ i18n: { t, tr }, compact }: { i18n: ReturnType<typ
     <ul className={`grid gap-5 sm:grid-cols-2 ${compact ? "lg:grid-cols-4" : ""}`}>
       {tr(ADVISORS).map((a) => (
         <li key={a.initials} className={`panel flex flex-col p-6 ${compact ? "" : "md:p-8"}`}>
-          <span aria-hidden="true" className="girih grid size-16 place-items-center rounded-full bg-kgm-obsidian font-editorial text-xl text-kgm-gold">{a.initials}</span>
+          <span aria-hidden="true" className="grid size-16 place-items-center rounded-full bg-kgm-obsidian font-editorial text-xl text-kgm-gold">{a.initials}</span>
           <h3 className="mt-5 text-xl">{a.name}</h3><p className="font-medium text-kgm-gold-ink">{a.role}</p>
           {!compact && (
             <>

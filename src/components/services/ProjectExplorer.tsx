@@ -20,6 +20,7 @@ export function ProjectExplorer({ projects, filters }: { projects: Project[]; fi
               <h2 className="text-xl md:text-2xl">{p.title}</h2>
               <p className="mt-1 font-medium text-kgm-gold-ink">{p.client}</p>
               <p className="mt-3 max-w-2xl text-muted">{p.summary}</p>
+              {p.study && <p className="mt-3 max-w-2xl"><strong className="font-semibold">{t("Impact")}:</strong> {p.study.results[1] ?? p.study.results[0]}</p>}
               {p.study && (
                 <details className="mt-4 max-w-2xl">
                   <summary className="link inline-block py-1">{t("Read the case study")}</summary>
@@ -31,7 +32,11 @@ export function ProjectExplorer({ projects, filters }: { projects: Project[]; fi
                 </details>
               )}
             </div>
-            <div className="flex flex-wrap content-start gap-2 md:col-start-2 lg:col-start-3 lg:justify-end">{p.tags.map((x) => <span key={x} className="tag bg-slate-100 text-slate-700">{label[x]}</span>)}{p.news && <span className="tag bg-kgm-gold-tint text-kgm-gold-ink">{t("News feature")}</span>}</div>
+            <dl className="space-y-3 text-[0.9375rem] md:col-start-2 lg:col-start-3">
+              <div><dt className="text-sm text-muted">{t("Location")}</dt><dd className="font-medium">{p.place}</dd></div>
+              <div><dt className="text-sm text-muted">{t("Vertical")}</dt><dd className="font-medium">{p.tags.map((x) => label[x]).join(", ")}</dd></div>
+              {p.news && <div><dt className="sr-only">{t("News")}</dt><dd className="tag bg-kgm-gold-tint text-kgm-gold-ink">{t("News feature")}</dd></div>}
+            </dl>
           </li>
         ))}
       </ol>

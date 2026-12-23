@@ -4,7 +4,7 @@ import { animate, useReducedMotion } from "motion/react";
 import type { Metric } from "@/data/company";
 
 /** The final figure is always in the HTML. Counting only runs for counters that start below the fold, so "0+" can never be shown as a result. */
-export function AnimatedKpiCounter({ metric }: { metric: Pick<Metric, "value" | "prefix" | "suffix" | "raw"> }) {
+export function AnimatedMetric({ metric }: { metric: Pick<Metric, "value" | "prefix" | "suffix" | "raw"> }) {
   const ref = useRef<HTMLSpanElement>(null);
   const reduced = useReducedMotion();
   const { value, prefix = "", suffix = "", raw } = metric;
@@ -22,7 +22,7 @@ export function AnimatedKpiCounter({ metric }: { metric: Pick<Metric, "value" | 
     io.observe(el);
     return () => { io.disconnect(); controls?.stop(); el.textContent = final; };
   }, [value, prefix, suffix, raw, reduced, decimals, final]);
-  return <span ref={ref} dir="ltr" className="num inline-block">{final}</span>;
+  return <span ref={ref} dir={raw ? "auto" : "ltr"} className="num inline-block">{final}</span>;
 }
 
 export function KpiStrip({ metrics, dark, className = "" }: { metrics: Metric[]; dark?: boolean; className?: string }) {
@@ -31,7 +31,7 @@ export function KpiStrip({ metrics, dark, className = "" }: { metrics: Metric[];
       {metrics.map((m) => (
         <div key={m.label} className={`flex flex-col-reverse justify-end p-5 md:p-7 ${dark ? "bg-kgm-obsidian-raised" : "bg-white"}`}>
           <dt className={`mt-1 text-sm ${dark ? "text-slate-300" : "text-muted"}`}>{m.label}</dt>
-          <dd className={`font-display text-3xl font-semibold md:text-4xl ${dark ? "text-white" : "text-kgm-emerald"}`}><AnimatedKpiCounter metric={m} /></dd>
+          <dd className={`font-display text-3xl font-semibold md:text-4xl ${dark ? "text-white" : "text-kgm-emerald"}`}><AnimatedMetric metric={m} /></dd>
         </div>
       ))}
     </dl>

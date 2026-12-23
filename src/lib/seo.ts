@@ -27,8 +27,8 @@ export function organizationJsonLd(locale: Locale) {
     "@graph": [
       { "@type": "Organization", "@id": org, name: COMPANY.legalName, alternateName: "KGM", url: `${COMPANY.url}/${locale}`, logo: `${COMPANY.url}/images/logo.png`, email: COMPANY.email, foundingDate: "2018-11-06", founder: { "@type": "Person", name: "Lukman Suleiman Kura" }, identifier: COMPANY.rc,
         contactPoint: [{ "@type": "ContactPoint", telephone: "+2348022220247", areaServed: "NG" }, { "@type": "ContactPoint", telephone: "+966566630610", areaServed: "SA", availableLanguage: ["ar", "en", "fr"] }] },
-      ...OFFICES.filter((o) => ["kano", "abuja-registered", "makkah"].includes(o.id)).map((o) => ({
-        "@type": "LocalBusiness", "@id": `${COMPANY.url}/#${o.id}`, name: `KGM ${o.name}`, image: `${COMPANY.url}/images/hero/contact-hero.jpg`, parentOrganization: { "@id": org }, telephone: o.tel, url: `${COMPANY.url}/${locale}/contact`,
+      ...OFFICES.map((o) => ({
+        "@type": "ProfessionalService", "@id": `${COMPANY.url}/#${o.id}`, name: `KGM ${o.name}`, image: `${COMPANY.url}/images/hero/contact-hero.jpg`, parentOrganization: { "@id": org }, telephone: o.tel, url: `${COMPANY.url}/${locale}/contact`,
         address: { "@type": "PostalAddress", streetAddress: o.address, addressLocality: o.name.replace(/ \(.*/, ""), addressCountry: o.desk === "sa" ? "SA" : "NG" },
         openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: o.desk === "sa" ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"] : ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: o.desk === "sa" ? "09:00" : "08:00", closes: "18:00" },
       })),

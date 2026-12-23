@@ -20,6 +20,7 @@ const config: NextConfig = {
     const to = (source: string, destination: string) => ({ source, destination, permanent: true });
     return [
       to("/index.html", "/"),
+      to("/:page(about|services|projects|compliance|contact|saudi-consultancy|real-estate).html", "/:page"),
       to("/real-estate/index.html", "/real-estate"),
       to("/real-estate/advisory.html", "/real-estate/advisors"),
       to("/real-estate/insights.html", "/real-estate/insights"),
